@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox fx:id="rootPane" alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.prolab.HelloController"
+      style="-fx-background-color: transparent; -fx-min-width: 800; -fx-min-height: 600;">
+    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/></padding>
+
+    <Label text="Toplu Taşıma Rota Planlama Sistemi" style="-fx-font-size: 24px; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <GridPane vgap="10" hgap="10" style="-fx-background-color: rgba(255, 255, 255, 0.8); -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Başlangıç Noktası:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <Label text="Enlem:" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+        <TextField fx:id="baslangicEnlem" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <Label text="Boylam:" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+        <TextField fx:id="baslangicBoylam" GridPane.columnIndex="4" GridPane.rowIndex="0"/>
+
+        <Label text="Hedef Noktası:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <Label text="Enlem:" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+        <TextField fx:id="hedefEnlem" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+        <Label text="Boylam:" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+        <TextField fx:id="hedefBoylam" GridPane.columnIndex="4" GridPane.rowIndex="1"/>
+
+        <Label text="Yolcu Tipi:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+        <ComboBox fx:id="yolcuTipi" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="2"/>
+
+        <Label text="Ödeme Yöntemi:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+        <ComboBox fx:id="odemeYontemi" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="3"/>
+
+        <Label text="Rota Seçeneği:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+        <ComboBox fx:id="rotaSecenek" GridPane.columnIndex="1" GridPane.columnSpan="2" GridPane.rowIndex="4"/>
+    </GridPane>
+
+    <Button text="Rota Hesapla" onAction="#rotaHesapla" 
+            style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20;"/>
+
+    <VBox fx:id="sonucPanel" spacing="10" visible="false" 
+          style="-fx-background-color: rgba(255, 255, 255, 0.8); -fx-padding: 20; -fx-background-radius: 10;">
+        <Label text="Rota Sonucu:" style="-fx-font-weight: bold;"/>
+        <TextArea fx:id="rotaDetay" editable="false" wrapText="true" prefRowCount="10"/>
+    </VBox>
+</VBox>
